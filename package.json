@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/app.ts",
-    "build": "bun build --target=node --external mongoose --outfile=dist/server.js ./src/app.ts && bun build --target=node --external mongoose --outfile=dist/seed.js ./scripts/seed-db.ts",
+    "dev": "node init && tsx watch src/app.ts",
+    "build": "node init && bun build --target=node --external mongoose --outfile=dist/server.js ./src/app.ts && bun build --target=node --external mongoose --outfile=dist/seed.js ./scripts/seed-db.ts",
     "seed": "tsx scripts/seed-db.ts"
   },
   "devDependencies": {
@@ -22,6 +22,7 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "mongoose": "^9.9.5",
+    "node-fetch": "^3.3.2",
     "redis": "^6.2.1",
     "zod": "^4.5.4"
   }
